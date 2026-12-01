@@ -66,7 +66,22 @@ Estrutura: `src/config.py` (cliente SQS), `src/criar_filas.py`, `src/produtor.py
 
 ## Evidências
 
-Prints em `evidencias/` (adicionar): fila no ar, criação da fila, produtor, consumidor, dois consumidores, mensagem inválida voltando, DLQ.
+Prints reais da minha execução (pasta `evidencias/`):
+
+**Fila criada com visibility timeout (sem DLQ)**
+![Fila criada](evidencias/02-fila-criada.png)
+
+**Produtor: 21 mensagens enviadas**
+![Produtor](evidencias/03-produtor.png)
+
+**Um consumidor: guias geradas e mensagem inválida voltando (contagem subindo)**
+![Um consumidor](evidencias/04-um-consumidor.png)
+
+**Dois consumidores (PIDs diferentes) dividindo as mensagens, com DLQ configurada**
+![Dois consumidores](evidencias/05-dois-consumidores.png)
+
+**DLQ com a mensagem inválida (`ApproximateNumberOfMessages` = 1)**
+![DLQ](evidencias/06-dlq.png)
 
 ## Vídeo (até 3 min)
 
