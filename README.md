@@ -83,10 +83,6 @@ Prints reais da minha execução (pasta `evidencias/`):
 **DLQ com a mensagem inválida (`ApproximateNumberOfMessages` = 1)**
 ![DLQ](evidencias/06-dlq.png)
 
-## Vídeo (até 3 min)
-
-Link: _(colar aqui)_. Roteiro: (1) ElasticMQ no ar e fila criada · (2) dois consumidores abertos · (3) rodar o produtor e mostrar a divisão por PID · (4) mostrar a inválida voltando com contagem crescente e indo para a DLQ.
-
 ## Uso de IA
 
 - **Ferramenta:** Claude (Anthropic).
