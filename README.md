@@ -49,11 +49,10 @@ Estrutura: `src/config.py` (cliente SQS), `src/criar_filas.py`, `src/produtor.py
 
 ## Resultados observados
 
-> Preencher com o que aparecer na SUA execução (e anexar os prints em `evidencias/`).
-
-- Um consumidor: ___ guias geradas; mensagem inválida reapareceu em ___ s com `ApproximateReceiveCount` = 1, 2, 3…
-- Dois consumidores: PID ___ processou ___; PID ___ processou ___. Ordem mantida? ___
-- DLQ: após 3 tentativas a mensagem inválida foi para `guias-dlq` (`ApproximateNumberOfMessages` = 1).
+- **Um consumidor (sem DLQ):** as 20 guias (`G-R-001` a `G-R-020`) foram geradas pelo PID 11288. A mensagem inválida voltou a cada ~15 s com `ApproximateReceiveCount` de 1 até 10 (e continuaria): sem DLQ ela fica em loop. (`evidencias/03-produtor.png`, `evidencias/04-um-consumidor.png`)
+- **Dois consumidores (com DLQ):** o PID 4168 processou as guias pares (002, 004, … 020) e o PID 16352 as ímpares (001, 003, … 019). O trabalho foi dividido entre os dois. A mensagem inválida passou pelos dois: contagem 1 (PID 16352), 2 (PID 4168) e 3 (PID 16352). (`evidencias/05-dois-consumidores.png`)
+- **DLQ:** após a 3ª tentativa a mensagem inválida parou de voltar e `guias-dlq` ficou com `ApproximateNumberOfMessages` = 1. (`evidencias/06-dlq.png`)
+- Fila criada com `VisibilityTimeout=15` e `RedrivePolicy` (`maxReceiveCount=3`): `evidencias/02-fila-criada.png`.
 
 ## Perguntas
 
